@@ -50,11 +50,13 @@ const services = [
   </section>
 
   <section class="max-w-(--container-page) mx-auto px-6 md:px-8 pb-16 md:pb-20">
-    <!-- TODO(assumption): the Figma mockup uses a licensed Unsplash photo here (MacBook with code,
-         id m_HRfLhgABo). The sandbox's network proxy blocks images.unsplash.com directly, so this
-         placeholder stands in until a real photo asset is dropped into /public/images/ locally. -->
-    <div class="rounded-xl overflow-hidden mb-16 md:mb-20 h-56 md:h-80 bg-linear-to-br from-bg-band to-bg-surface border border-border-subtle flex items-center justify-center">
-      <span class="text-text-secondary text-sm">Photo placeholder — engineering workspace</span>
+    <div class="rounded-xl overflow-hidden mb-16 md:mb-20 h-56 md:h-80 border border-border-subtle">
+      <img
+        src="/images/services-workspace.jpg"
+        alt="Engineering workspace — laptop with code on screen"
+        class="w-full h-full object-cover"
+        loading="lazy"
+      />
     </div>
 
     <div class="divide-y divide-border-subtle">
