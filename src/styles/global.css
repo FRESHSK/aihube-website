@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  /* AIHUBE design tokens — mirrored from the Figma file's variable collections
+     (AIHUBE Colors / AIHUBE Scale), cream/sand light theme. */
+  --color-bg-primary: #FDFBF7;
+  --color-bg-surface: #F5F1E8;
+  --color-bg-band: #F1EAD9;
+  --color-text-primary: #2D2A24;
+  --color-text-secondary: #8A8375;
+  --color-border-subtle: #E8E1D3;
+  --color-accent: #059669;
+  --color-accent-dark: #047857;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --container-page: 1280px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+}

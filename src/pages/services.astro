@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTABand from '../components/CTABand.astro';
+import IconAudit from '../components/icons/IconAudit.astro';
+import IconAutomation from '../components/icons/IconAutomation.astro';
+import IconDev from '../components/icons/IconDev.astro';
+import IconInfra from '../components/icons/IconInfra.astro';
+
+const services = [
+  {
+    n: '01',
+    icon: IconAudit,
+    title: 'AI Readiness Audit',
+    body: 'A short, focused engagement that maps your workflows, flags the highest-ROI automation opportunities, and gives you a concrete roadmap — no commitment required.',
+    example:
+      'Example: a 1-week diagnostic across intake, operations, and reporting, delivered as a prioritized automation roadmap.',
+  },
+  {
+    n: '02',
+    icon: IconAutomation,
+    title: 'Workflow Automation',
+    body: 'From lead intake to order processing, we design and deploy automation pipelines that run your operations without manual babysitting.',
+    example:
+      'Example: an end-to-end dropshipping automation pipeline (CJ Dropshipping API + Python) handling order sync and fulfillment without manual input.',
+  },
+  {
+    n: '03',
+    icon: IconDev,
+    title: 'Custom AI & Software Development',
+    body: 'SaaS platforms, internal tools, learning systems — we design and ship custom software tailored to how your business actually works.',
+    example:
+      'Example: a virtual-browser SaaS platform and a learning management system with biometric authentication, both built and deployed from scratch.',
+  },
+  {
+    n: '04',
+    icon: IconInfra,
+    title: 'Infrastructure & Deployment',
+    body: 'Cost-efficient cloud infrastructure, email, and deployment setups that scale with you instead of locking you into expensive platforms.',
+    example:
+      'Example: a self-hosted email system (Cloudflare Workers-based) replacing Google Workspace, deployed alongside cloud infrastructure on DigitalOcean.',
+  },
+];
+---
+<Layout title="Services" description="From a quick audit to a fully custom system — AI Readiness Audit, Workflow Automation, Custom AI & Software Development, Infrastructure & Deployment.">
+  <section class="max-w-(--container-page) mx-auto px-6 md:px-8 pt-16 md:pt-24 pb-12 text-center">
+    <p class="text-xs uppercase tracking-wide text-text-secondary">Services</p>
+    <h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight">
+      From a quick audit to a fully custom system
+    </h1>
+  </section>
+
+  <section class="max-w-(--container-page) mx-auto px-6 md:px-8 pb-16 md:pb-20">
+    <!-- TODO(assumption): the Figma mockup uses a licensed Unsplash photo here (MacBook with code,
+         id m_HRfLhgABo). The sandbox's network proxy blocks images.unsplash.com directly, so this
+         placeholder stands in until a real photo asset is dropped into /public/images/ locally. -->
+    <div class="rounded-xl overflow-hidden mb-16 md:mb-20 h-56 md:h-80 bg-linear-to-br from-bg-band to-bg-surface border border-border-subtle flex items-center justify-center">
+      <span class="text-text-secondary text-sm">Photo placeholder — engineering workspace</span>
+    </div>
+
+    <div class="divide-y divide-border-subtle">
+      {services.map((s) => (
+        <div class="flex gap-6 md:gap-10 py-10 md:py-12 items-start">
+          <span class="text-sm text-text-secondary tabular-nums w-6 shrink-0">{s.n}</span>
+          <s.icon class="w-6 h-6 text-accent shrink-0 mt-0.5" />
+          <div>
+            <h2 class="text-xl md:text-2xl font-semibold">{s.title}</h2>
+            <p class="mt-3 text-text-secondary max-w-2xl">{s.body}</p>
+            <p class="mt-4 pl-4 border-l-2 border-accent text-sm text-text-secondary max-w-2xl">
+              {s.example}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTABand
+    title="Not sure which service fits your situation?"
+    subtitle="Start with the AI Readiness Audit — we'll point you to the right engagement from there."
+  />
+</Layout>

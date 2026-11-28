@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CTABand from '../components/CTABand.astro';
+
+const tiers = [
+  {
+    name: 'AI Readiness Audit',
+    badge: null,
+    model: 'Fixed fee',
+    body: 'A one-week, fixed-scope diagnostic. You know the cost before you start.',
+    features: [
+      '1-week delivery',
+      'Prioritized automation roadmap',
+      'No commitment required after',
+    ],
+  },
+  {
+    name: 'Project-Based',
+    badge: 'MOST REQUESTED',
+    model: 'Scoped per project',
+    body: 'For automation pipelines or custom software with a clear deliverable. You pay for outcomes, not hours.',
+    features: [
+      'Fixed-scope proposal upfront',
+      'Milestone-based delivery',
+      'You own what we build',
+    ],
+  },
+  {
+    name: 'Monthly Retainer',
+    badge: null,
+    model: 'Month-to-month',
+    body: 'For ongoing automation maintenance, iteration, or infrastructure support.',
+    features: [
+      'Priority response time',
+      'Flexible monthly scope',
+      'Cancel anytime, no lock-in',
+    ],
+  },
+];
+---
+<Layout title="Pricing" description="No published price list — every engagement is scoped to what you actually need. Audit, project-based, or monthly retainer.">
+  <section class="max-w-(--container-page) mx-auto px-6 md:px-8 pt-16 md:pt-24 pb-14 text-center">
+    <p class="text-xs uppercase tracking-wide text-text-secondary">Pricing</p>
+    <h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight max-w-2xl mx-auto">
+      Engagement models that match how much certainty you need
+    </h1>
+    <p class="mt-5 text-text-secondary max-w-xl mx-auto">
+      No published price list — every engagement is scoped to what you actually need. Here's how
+      the three models generally work.
+    </p>
+  </section>
+
+  <section class="max-w-(--container-page) mx-auto px-6 md:px-8 pb-16 md:pb-20">
+    <div class="grid gap-6 md:grid-cols-3 items-start">
+      {tiers.map((t) => (
+        <div class={`rounded-xl border p-8 ${t.badge ? 'border-accent shadow-sm' : 'border-border-subtle'}`}>
+          {t.badge && (
+            <p class="text-[11px] font-semibold tracking-wide text-accent mb-2">{t.badge}</p>
+          )}
+          <h2 class="text-lg font-semibold">{t.name}</h2>
+          <p class="mt-1 text-sm text-text-secondary">{t.model}</p>
+          <p class="mt-4 text-text-secondary">{t.body}</p>
+          <ul class="mt-6 space-y-3 text-sm">
+            {t.features.map((f) => (
+              <li class="flex gap-2">
+                <span class="text-accent">—</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CTABand
+    title="Still not sure which model fits?"
+    subtitle="Start with the Audit — it's the lowest-commitment way to find out, and it feeds directly into whichever model makes sense next."
+  />
+</Layout>

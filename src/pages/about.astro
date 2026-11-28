@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import IconAutomation from '../components/icons/IconAutomation.astro';
+import IconDev from '../components/icons/IconDev.astro';
+import IconInfra from '../components/icons/IconInfra.astro';
+import IconEmail from '../components/icons/IconEmail.astro';
+
+const values = [
+  {
+    title: 'Engineering-first',
+    body: 'Every recommendation is grounded in something we have actually built and shipped ourselves.',
+  },
+  {
+    title: 'No vendor lock-in',
+    body: 'We favor self-hosted, cost-efficient infrastructure over expensive platform dependencies.',
+  },
+  {
+    title: 'Fast, honest scoping',
+    body: "If AI or automation isn't the right fit for your problem, we'll tell you before billing you.",
+  },
+];
+
+const built = [
+  {
+    icon: IconAutomation,
+    text: 'End-to-end dropshipping automation pipeline (CJ Dropshipping API + Python), deployed on DigitalOcean.',
+  },
+  {
+    icon: IconDev,
+    text: 'Custom learning management system with biometric authentication (Django REST + React).',
+  },
+  {
+    icon: IconInfra,
+    text: 'Virtual browser / VM SaaS platform (neko + QEMU).',
+  },
+  {
+    icon: IconEmail,
+    text: 'Self-hosted email infrastructure (Cloudflare Workers-based) replacing Google Workspace / Microsoft 365.',
+  },
+];
+---
+<Layout title="About" description="AIHUBE LLC was founded in 2026 to bring practical AI and automation to businesses — engineering-first, no vendor lock-in, fast honest scoping.">
+  <section class="max-w-(--container-page) mx-auto px-6 md:px-8 pt-16 md:pt-24 pb-10">
+    <p class="text-xs uppercase tracking-wide text-text-secondary text-center">About</p>
+    <h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight text-center max-w-2xl mx-auto">
+      A new agency, built on real engineering work
+    </h1>
+    <p class="mt-6 text-text-secondary max-w-2xl mx-auto text-center">
+      AIHUBE LLC was founded in 2026 to bring practical AI and automation to businesses that don't
+      have time for buzzwords. We come from hands-on engineering and manufacturing backgrounds,
+      not from a pure sales-and-slides consulting world — so what we recommend, we can also build.
+    </p>
+  </section>
+
+  <section class="max-w-(--container-page) mx-auto px-6 md:px-8 pb-16 md:pb-20">
+    <!-- TODO(assumption): Figma uses a licensed Unsplash photo here (desk/MacBook/plant, id
+         IisDPFNUS4k). Blocked by sandbox network proxy — placeholder until a real asset is added. -->
+    <div class="rounded-xl overflow-hidden mb-14 md:mb-16 h-56 md:h-80 bg-linear-to-br from-bg-band to-bg-surface border border-border-subtle flex items-center justify-center">
+      <span class="text-text-secondary text-sm">Photo placeholder — desk &amp; workspace</span>
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-3">
+      {values.map((v, i) => (
+        <div class={i > 0 ? 'md:border-l md:border-border-subtle md:pl-10 border-t md:border-t-0 pt-6 md:pt-0' : ''}>
+          <h3 class="font-semibold">{v.title}</h3>
+          <p class="mt-2 text-text-secondary">{v.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-bg-surface">
+    <div class="max-w-(--container-page) mx-auto px-6 md:px-8 py-16 md:py-20">
+      <h2 class="text-2xl md:text-3xl font-semibold text-center mb-10 md:mb-14">What we've built</h2>
+      <div class="grid gap-6 md:grid-cols-2 max-w-3xl mx-auto">
+        {built.map((b) => (
+          <div class="bg-bg-primary border border-border-subtle rounded-xl p-6 flex gap-4 items-start">
+            <span class="shrink-0 w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center">
+              <b.icon class="w-5 h-5 text-accent" />
+            </span>
+            <p class="text-text-primary">{b.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

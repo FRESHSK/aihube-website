@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Contact" description="Let's talk about what you're trying to automate. Reach AIHUBE LLC at hello@aihube.com.">
+  <section class="max-w-(--container-page) mx-auto px-6 md:px-8 py-16 md:py-24">
+    <div class="grid gap-14 md:grid-cols-2">
+      <div>
+        <p class="text-xs uppercase tracking-wide text-text-secondary">Contact</p>
+        <h1 class="mt-3 text-3xl md:text-4xl font-semibold tracking-tight max-w-md">
+          Let's talk about what you're trying to automate
+        </h1>
+
+        <!-- TODO(decision): visual-only form for this version (confirmed with Amine) — no real
+             email send yet. Submitting shows the Thank You page so the flow can be demoed; wiring
+             a real send (Resend, Formspree, or a custom endpoint) is a follow-up task. -->
+        <form class="mt-10 space-y-5 max-w-md" action="/thank-you" method="get">
+          <div>
+            <label for="name" class="block text-sm font-medium mb-1.5">Full name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Jane Doe"
+              class="w-full rounded-lg border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-medium mb-1.5">Work email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="jane@company.com"
+              class="w-full rounded-lg border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            />
+          </div>
+          <div>
+            <label for="company" class="block text-sm font-medium mb-1.5">Company</label>
+            <input
+              id="company"
+              name="company"
+              type="text"
+              placeholder="Company name"
+              class="w-full rounded-lg border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            />
+          </div>
+          <div>
+            <label for="message" class="block text-sm font-medium mb-1.5">What do you want to automate?</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Tell us briefly about your workflow or idea..."
+              class="w-full rounded-lg border border-border-subtle bg-bg-primary px-4 py-2.5 text-sm placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="w-full rounded-full bg-accent text-white font-medium px-8 py-3.5 text-base hover:bg-accent-dark transition-colors"
+          >
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-bg-surface rounded-xl p-8 h-fit space-y-6">
+        <h2 class="font-semibold">AIHUBE LLC</h2>
+        <div>
+          <p class="text-xs uppercase tracking-wide text-text-secondary">Email</p>
+          <p class="mt-1">hello@aihube.com</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide text-text-secondary">Website</p>
+          <p class="mt-1">aihube.com</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide text-text-secondary">Registered</p>
+          <p class="mt-1">Wyoming, USA</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wide text-text-secondary">Response time</p>
+          <p class="mt-1">Within 1 business day</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
