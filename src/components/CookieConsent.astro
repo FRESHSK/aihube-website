@@ -40,6 +40,17 @@ const { gaMeasurementId } = Astro.props;
 <script define:vars={{ gaMeasurementId }}>
   const STORAGE_KEY = 'aihube-cookie-consent'; // 'accepted' | 'declined'
 
+  // EU/EEA + UK + Switzerland: jurisdictions where prior opt-in consent
+  // for non-essential cookies (GDPR/ePrivacy) is required. Everywhere
+  // else, Analytics loads automatically with no banner.
+  const CONSENT_REQUIRED_COUNTRIES = new Set([
+    'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR',
+    'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK',
+    'SI', 'ES', 'SE', // EU27
+    'IS', 'LI', 'NO', // EEA
+    'GB', 'CH', // UK, Switzerland
+  ]);
+
   function loadGoogleAnalytics(measurementId) {
     if (window.__gaLoaded) return;
     window.__gaLoaded = true;
@@ -58,17 +69,44 @@ const { gaMeasurementId } = Astro.props;
     gtag('config', measurementId);
   }
 
+  async function needsConsent() {
+    try {
+      const res = await fetch(window.location.pathname || '/', {
+        method: 'HEAD',
+        cache: 'no-store',
+      });
+      const country = res.headers.get('X-Visitor-Country');
+      // Unknown/empty country (header not set, Cloudflare not proxying
+      // yet, or local dev) → fail safe and ask for consent anyway.
+      if (!country || country === '') return true;
+      return CONSENT_REQUIRED_COUNTRIES.has(country.toUpperCase());
+    } catch {
+      return true;
+    }
+  }
+
   const banner = document.getElementById('cookie-consent-banner');
   const acceptBtn = document.getElementById('cookie-accept');
   const declineBtn = document.getElementById('cookie-decline');
 
   const existingChoice = localStorage.getItem(STORAGE_KEY);
 
-  if (existingChoice === 'accepted') {
-    loadGoogleAnalytics(gaMeasurementId);
-  } else if (existingChoice !== 'declined') {
-    banner?.classList.remove('hidden');
-  }
+  (async () => {
+    if (existingChoice === 'accepted') {
+      loadGoogleAnalytics(gaMeasurementId);
+      return;
+    }
+    if (existingChoice === 'declined') {
+      return;
+    }
+    if (await needsConsent()) {
+      banner?.classList.remove('hidden');
+    } else {
+      // Visitor outside a jurisdiction that requires opt-in: load
+      // Analytics directly, no banner, no stored choice needed.
+      loadGoogleAnalytics(gaMeasurementId);
+    }
+  })();
 
   acceptBtn?.addEventListener('click', () => {
     localStorage.setItem(STORAGE_KEY, 'accepted');
