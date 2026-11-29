@@ -12,7 +12,7 @@ const sizeClasses = size === 'large'
 ---
 <a
   href={href}
-  class={`inline-flex items-center justify-center rounded-full bg-accent text-white font-medium transition-colors hover:bg-accent-dark ${sizeClasses} ${className}`}
+  class={`inline-flex items-center justify-center rounded-full bg-accent text-white font-medium transition-all duration-200 hover:bg-accent-dark hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${sizeClasses} ${className}`}
 >
   <slot />
 </a>

@@ -11,6 +11,25 @@ const {
   title,
   description = 'AI consulting and automation for growing businesses — audits, workflow automation, custom AI/software development, and self-hosted infrastructure.',
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL('/images/og-image.png', Astro.site);
+const pageTitle = `${title} · AIHUBE`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AIHUBE LLC',
+  url: 'https://aihube.com',
+  email: 'contact@aihube.com',
+  logo: new URL('/images/og-image.png', Astro.site).toString(),
+  description: 'AI consulting and automation for growing businesses.',
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Wyoming',
+    addressCountry: 'US',
+  },
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -19,7 +38,26 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="description" content={description} />
-    <title>{title} · AIHUBE</title>
+    <link rel="canonical" href={canonicalURL} />
+    <title>{pageTitle}</title>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content="AIHUBE" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

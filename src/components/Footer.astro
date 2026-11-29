@@ -12,14 +12,14 @@ const links = [
       {links.map((link, i) => (
         <>
           {i > 0 && <span class="mx-1">·</span>}
-          <a href={link.href} class="hover:text-accent transition-colors">{link.label}</a>
+          <a href={link.href} class="hover:text-accent transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">{link.label}</a>
         </>
       ))}
     </div>
     <div class="text-sm text-text-secondary">
-      <a href="/privacy" class="hover:text-accent transition-colors">Privacy Policy</a>
+      <a href="/privacy" class="hover:text-accent transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">Privacy Policy</a>
       <span class="mx-1">·</span>
-      <a href="/terms" class="hover:text-accent transition-colors">Terms</a>
+      <a href="/terms" class="hover:text-accent transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2">Terms</a>
     </div>
   </div>
   <div class="max-w-(--container-page) mx-auto px-6 md:px-8 pb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-xs text-text-secondary">
