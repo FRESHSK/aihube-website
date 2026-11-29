@@ -79,11 +79,22 @@ const { gaMeasurementId } = Astro.props;
     }
     window.gtag = gtag;
     gtag('js', new Date());
-    gtag('config', measurementId);
+    // transport_url + first_party_collection route every GA hit through
+    // our own domain (proxied by Caddy) instead of google-analytics.com
+    // directly, so ad/tracker blockers that filter by known domain
+    // (many antivirus "anti-tracking" modules, enterprise proxies) don't
+    // see a third-party call to block. See /gtm-proxy and /g-collect-proxy
+    // routes in the Caddyfile.
+    gtag('config', measurementId, {
+      transport_url: window.location.origin,
+      first_party_collection: true,
+    });
 
+    // Loaded from our own domain (proxied to googletagmanager.com by
+    // Caddy) for the same reason as above.
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_CONTAINER_ID}`;
+    script.src = `/gtm-proxy/gtm.js?id=${GOOGLE_TAG_CONTAINER_ID}`;
     document.head.appendChild(script);
   }
 
