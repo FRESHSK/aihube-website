@@ -57,7 +57,7 @@ const { gaMeasurementId } = Astro.props;
 
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${measurementId}`;
     document.head.appendChild(script);
 
     window.dataLayer = window.dataLayer || [];
