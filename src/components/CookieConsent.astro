@@ -64,11 +64,10 @@ const { gaMeasurementId } = Astro.props;
     if (window.__gaLoaded) return;
     window.__gaLoaded = true;
 
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_CONTAINER_ID}`;
-    document.head.appendChild(script);
-
+    // Order matters here: dataLayer/gtag must be initialized and
+    // gtag('config', ...) called BEFORE the gtm.js script is inserted,
+    // otherwise the container loads without ever picking up the config
+    // call and no hit is sent (verified live via Tag Assistant).
     window.dataLayer = window.dataLayer || [];
     function gtag(...args) {
       window.dataLayer.push(args);
@@ -76,6 +75,11 @@ const { gaMeasurementId } = Astro.props;
     window.gtag = gtag;
     gtag('js', new Date());
     gtag('config', measurementId);
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_CONTAINER_ID}`;
+    document.head.appendChild(script);
   }
 
   async function needsConsent() {
