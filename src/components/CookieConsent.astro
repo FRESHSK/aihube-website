@@ -51,13 +51,22 @@ const { gaMeasurementId } = Astro.props;
     'GB', 'CH', // UK, Switzerland
   ]);
 
+  // This GA4 property was migrated by Google to the unified "Google tag"
+  // container system. The container must be loaded via its own GT- id
+  // (gtm.js), not the G- measurement id — loading gtag/js or gtm.js with
+  // the measurement id initializes gtag() but never actually fires the
+  // configured tag inside the container, so no hits are ever sent.
+  // Confirmed via Google Tag Assistant: only gtm.js?id=GT-K4CGLPVV
+  // triggers a real /g/collect hit for this property.
+  const GOOGLE_TAG_CONTAINER_ID = 'GT-K4CGLPVV';
+
   function loadGoogleAnalytics(measurementId) {
     if (window.__gaLoaded) return;
     window.__gaLoaded = true;
 
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_CONTAINER_ID}`;
     document.head.appendChild(script);
 
     window.dataLayer = window.dataLayer || [];
