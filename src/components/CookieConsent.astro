@@ -81,9 +81,15 @@ const { gaMeasurementId } = Astro.props;
     gtag('js', new Date());
     gtag('config', measurementId);
 
+    // Loaded via Cloudflare's "Google tag gateway" first-party proxy
+    // (/metrics, configured in the Cloudflare dashboard for this zone)
+    // instead of www.googletagmanager.com directly, so ad/tracker
+    // blockers that filter by known Google domain never see a
+    // third-party request. Measurement hits are forwarded through the
+    // same first-party path automatically by the gateway.
     const script = document.createElement('script');
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_CONTAINER_ID}`;
+    script.src = `/metrics/gtm.js?id=${GOOGLE_TAG_CONTAINER_ID}`;
     document.head.appendChild(script);
   }
 
